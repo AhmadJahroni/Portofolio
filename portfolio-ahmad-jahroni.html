@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Portfolio Ahmad Jahroni — Software Engineering</title>
+    <meta name="description" content="Portfolio Ahmad Jahroni (Ronni), mahasiswa Software Engineering semester 7 yang sedang mengeksplorasi UI/UX, website development, aplikasi mobile, dan pembuatan game dengan GameMaker." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbfcfc;
+        --surface: #ffffff;
+        --surface2: #eef3f4;
+        --line: #dde6e8;
+        --text: #16222b;
+        --muted: #5b6d79;
+        --primary: #3d657f;
+        --primary-dark: #2f4f65;
+        --accent: #8a6a3b;
+        --accent-bg: #fdf6e9;
+        --nav: #3d657f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f171d;
+          --surface: #16222b;
+          --surface2: #1c2d38;
+          --line: #2a3d4a;
+          --text: #e9f0f3;
+          --muted: #a9bcc6;
+          --primary: #8fb8cc;
+          --primary-dark: #c2dbe8;
+          --accent: #e6c98a;
+          --accent-bg: #2a2416;
+          --nav: #16222b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Plus Jakarta Sans",
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      a {
+        color: var(--primary);
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      /* Nav */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--nav);
+        color: #fff;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 64px;
+      }
+      .logo {
+        font-weight: 800;
+        font-style: italic;
+        font-size: 22px;
+        color: #fff;
+        text-decoration: none;
+        letter-spacing: 0.2px;
+      }
+      .logo span {
+        font-style: normal;
+        font-weight: 500;
+        opacity: 0.85;
+        font-size: 13px;
+        margin-left: 8px;
+      }
+      .menu {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .menu a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .menu a:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .menu .btn {
+        background: #fff;
+        color: #2f4f65;
+        margin-left: 6px;
+      }
+      .burger {
+        display: none;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: #fff;
+        border-radius: 10px;
+        min-height: 44px;
+        min-width: 44px;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      @media (max-width: 760px) {
+        .burger {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .menu {
+          display: none;
+          position: absolute;
+          left: 16px;
+          right: 16px;
+          top: 68px;
+          background: var(--surface);
+          border: 1px solid var(--line);
+          border-radius: 16px;
+          padding: 10px;
+          box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .menu.open {
+          display: flex;
+        }
+        .menu a {
+          color: var(--text);
+        }
+        .menu .btn {
+          background: var(--primary);
+          color: #fff;
+          margin: 4px 0 0;
+          justify-content: center;
+        }
+        header {
+          position: relative;
+        }
+      }
+      /* Hero */
+      .hero {
+        padding: 56px 0 28px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+        align-items: center;
+      }
+      @media (max-width: 860px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 32px;
+        }
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface2);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--primary-dark);
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: #2e9e6b;
+        border-radius: 50%;
+      }
+      h1 {
+        font-family: "Lora", serif;
+        font-size: 52px;
+        line-height: 1.05;
+        margin: 18px 0 8px;
+        letter-spacing: -0.5px;
+      }
+      @media (max-width: 560px) {
+        h1 {
+          font-size: 40px;
+        }
+      }
+      .role {
+        font-size: 20px;
+        color: var(--primary);
+        font-weight: 700;
+        margin: 0;
+      }
+      .lead {
+        font-size: 17px;
+        color: var(--muted);
+        margin: 16px 0 0;
+        max-width: 56ch;
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--primary-dark);
+      }
+      .btn-outline {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--line);
+      }
+      .hero-meta {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .hero-meta strong {
+        color: var(--text);
+      }
+      .photo-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 14px;
+        box-shadow: 0 18px 40px rgba(22, 34, 43, 0.08);
+      }
+      .photo-card img {
+        border-radius: 16px;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        width: 100%;
+      }
+      .photo-cap {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 4px 2px;
+        font-size: 14px;
+      }
+      .photo-cap b {
+        font-size: 15px;
+      }
+      .photo-cap span {
+        color: var(--muted);
+      }
+      /* Sections */
+      section {
+        padding: 52px 0;
+      }
+      .sec-head {
+        max-width: 680px;
+        margin-bottom: 26px;
+      }
+      .sec-head h2 {
+        font-size: 32px;
+        line-height: 1.15;
+        margin: 0 0 10px;
+        letter-spacing: -0.4px;
+      }
+      .sec-head p {
+        color: var(--muted);
+        margin: 0;
+        font-size: 16px;
+      }
+      .label {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 24px;
+      }
+      @media (max-width: 860px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+      }
+      .card p {
+        color: var(--muted);
+        margin: 0 0 14px;
+      }
+      .card p:last-child {
+        margin-bottom: 0;
+      }
+      .facts {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+      .facts li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+      }
+      .facts li:last-child {
+        border: 0;
+        padding: 0;
+      }
+      .facts span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .facts strong {
+        text-align: right;
+        font-size: 15px;
+      }
+      .skills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 700px) {
+        .skills {
+          grid-template-columns: 1fr;
+        }
+      }
+      .skill {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+      }
+      .skill h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+      .skill p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .num {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--surface2);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 12px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .tag {
+        font-size: 13px;
+        font-weight: 700;
+        background: var(--surface2);
+        border: 1px solid var(--line);
+        padding: 8px 11px;
+        border-radius: 999px;
+      }
+      /* Project */
+      .project {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 0;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      @media (max-width: 860px) {
+        .project {
+          grid-template-columns: 1fr;
+        }
+      }
+      .project img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 320px;
+      }
+      .project-body {
+        padding: 28px;
+      }
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--accent-bg);
+        color: var(--accent);
+        border: 1px solid #eadfc2;
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+      .project-body h3 {
+        font-size: 26px;
+        margin: 14px 0 10px;
+        line-height: 1.2;
+      }
+      .project-body p {
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .meta div {
+        background: var(--surface2);
+        border-radius: 12px;
+        padding: 12px;
+      }
+      .meta span {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .meta strong {
+        font-size: 15px;
+      }
+      .feat {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+      .feat li {
+        margin: 6px 0;
+      }
+      /* Review */
+      .review {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .review li {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: 16px;
+        padding: 20px;
+        border-bottom: 1px solid var(--line);
+      }
+      .review li:last-child {
+        border: 0;
+      }
+      .review .n {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+      }
+      .review h3 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+      .review p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .before {
+        font-size: 13px;
+        background: #fff1f1;
+        color: #8a2f2f;
+        border-radius: 8px;
+        padding: 6px 8px;
+        display: inline-block;
+        margin-top: 8px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .before {
+          background: #3a2222;
+          color: #f0b4b4;
+        }
+      }
+      /* Contact */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 24px;
+      }
+      @media (max-width: 860px) {
+        .contact-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      label {
+        font-weight: 700;
+        font-size: 14px;
+        display: block;
+        margin: 14px 0 6px;
+      }
+      label:first-child {
+        margin-top: 0;
+      }
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font: inherit;
+        min-height: 48px;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .link-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .link-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px;
+        text-decoration: none;
+        color: var(--text);
+        background: var(--surface);
+        min-height: 56px;
+      }
+      .link-item:hover {
+        border-color: var(--primary);
+      }
+      .link-item span {
+        color: var(--muted);
+        font-size: 14px;
+        display: block;
+      }
+      .link-item strong {
+        font-size: 15px;
+      }
+      #copyMsg {
+        display: none;
+        margin-top: 12px;
+        background: #eaf7ef;
+        color: #14532d;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        #copyMsg {
+          background: #173324;
+          color: #a7e8bd;
+        }
+      }
+      footer {
+        padding: 28px 0 40px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="logo" href="#beranda">Ronn.dev</a>
+        <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+        <nav class="menu" id="menu" aria-label="Navigasi utama">
+          <a href="#tentang">Tentang</a>
+          <a href="#keahlian">Perjalanan Belajar</a>
+          <a href="#project">Project</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="beranda">
+      <!-- HERO -->
+      <div class="wrap hero">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow"><span class="dot"></span>Masih eksplorasi &amp; terus belajar</span>
+            <h1>Ahmad Jahroni</h1>
+            <p class="role">Mahasiswa Software Engineering</p>
+            <p class="lead">
+              Halo, saya Ronni. Saya mengikuti alur perkuliahan dan mempelajari banyak hal. Jujur, saya belum punya satu keahlian utama — saya masih mengeksplorasi UI/UX, website development,
+              aplikasi mobile, dan membuat game.
+            </p>
+            <div class="cta">
+              <a class="btn btn-primary" href="#project">Lihat Project Saya</a>
+              <a class="btn btn-outline" href="#kontak">Hubungi Saya</a>
+            </div>
+            <div class="hero-meta">
+              <div><strong>Sedang dipelajari</strong><br />UI/UX, Web, Mobile &amp; Game</div>
+              <div><strong>Status</strong><br />Masih eksplorasi, belum fokus ke satu bidang</div>
+            </div>
+          </div>
+          <div class="photo-card">
+            <img
+              src="img/ron.svg"
+            <div class="photo-cap">
+              <div><b>Ahmad Jahroni</b><br /><span>Mahasiswa Software Engineering</span></div>
+              <span>📍 Indonesia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TENTANG -->
+      <section id="tentang">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="label">Tentang Saya</div>
+            <h2>Cerita singkat.</h2>
+          </div>
+          <div class="two">
+            <article class="card">
+              <p>
+                Saya adalah mahasiswa <strong>Software Engineering</strong> semester 7. Dari semester 1 sampai sekarang, saya lebih banyak <strong>mengikuti alur perkuliahan</strong> — apa yang dipelajari di kelas, itu yang saya pelajari
+                dan kerjakan. Karena itu, saya belum punya satu minat atau keahlian utama yang benar-benar saya tekuni secara khusus.
+              </p>
+              <p>
+                Selama kuliah, bidang yang sudah saya pelajari antara lain <strong>UI/UX, website development, aplikasi mobile, dan membuat game dengan GameMaker</strong>. Semuanya masih dalam tahap eksplorasi dan belajar. Saya terbuka
+                untuk project, kolaborasi, dan pengalaman nyata supaya pelan-pelan bisa menemukan bidang yang paling cocok untuk saya dalami.
+              </p>
+            </article>
+            <aside class="card" aria-label="Fakta singkat">
+              <ul class="facts">
+                <li><span>Nama lengkap</span><strong>Ahmad Jahroni</strong></li>
+                <li><span>Nama panggilan</span><strong>Ronni</strong></li>
+                <li><span>Peran saat ini</span><strong>Mahasiswa Software Engineering</strong></li>
+                <li><span>Bidang dipelajari</span><strong>UI/UX, Web, Mobile, Game</strong></li>
+                <li><span>Keahlian utama</span><strong>Masih eksplorasi</strong></li>
+                <li></li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- KEAHLIAN -->
+      <section id="keahlian" style="padding-top: 8px">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="label">Perjalanan Belajar</div>
+          </div>
+          <div class="skills">
+            <div class="skill">
+              <div class="num">01</div>
+              <h3>UI / UX</h3>
+              <p>Belajar memahami pengguna dan merancang tampilan serta alur aplikasi/website supaya mudah dipahami — dari layout, tipografi, sampai pengalaman saat menggunakannya.</p>
+            </div>
+            <div class="skill">
+              <div class="num">02</div>
+              <h3>Website Development</h3>
+              <p>Belajar membangun website dari konsep dan struktur halaman sampai tampil rapi, responsif, dan mudah digunakan. Salah satu bidang yang saya pelajari selama kuliah, bukan satu-satunya fokus.</p>
+            </div>
+            <div class="skill">
+              <div class="num">03</div>
+              <h3>Aplikasi Mobile</h3>
+              <p>Belajar dasar pengembangan aplikasi mobile dan bagaimana aplikasi dirancang untuk digunakan di ponsel — termasuk lewat project desain aplikasi yang ada di halaman ini.</p>
+            </div>
+            <div class="skill">
+              <div class="num">04</div>
+              <h3>Membuat Game — GameMaker</h3>
+              <p>Selama perkuliahan saya juga mempelajari pembuatan game menggunakan GameMaker. Bidang ini saya masukkan sebagai bagian dari perjalanan belajar saya, sejajar dengan UI/UX, web, dan mobile.</p>
+            </div>
+          </div>
+          <div class="tags" aria-label="Topik yang dipelajari">
+            <span class="tag">UI/UX</span><span class="tag">Website Development</span><span class="tag">Aplikasi Mobile</span><span class="tag">GameMaker</span><span class="tag">Pembuatan Game</span
+            ><span class="tag">Rekayasa Perangkat Lunak</span><span class="tag">Desain UI</span><span class="tag">Belajar Berkelanjutan</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECT -->
+      <section id="project" style="padding-top: 8px">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="label">Project</div>
+            <h2>Project yang saya buat</h2>
+          </div>
+          <article class="project">
+            <img
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgODAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IklsdXN0cmFzaSB0YW1waWxhbiBhcGxpa2FzaSBKYWR3YWwgS2VnaWF0YW4iPgogIDxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWVmM2Y0Ii8+CiAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMTIwIiByPSI3MCIgZmlsbD0iI2RkZTZlOCIvPgogIDxjaXJjbGUgY3g9IjcwMCIgY3k9IjY2MCIgcj0iOTAiIGZpbGw9IiNkZGU2ZTgiLz4KICA8Y2lyY2xlIGN4PSI2NjAiIGN5PSIxMTAiIHI9IjM0IiBmaWxsPSIjZmRmNmU5Ii8+CiAgPGNpcmNsZSBjeD0iMTEwIiBjeT0iNjkwIiByPSI0MCIgZmlsbD0iI2ZkZjZlOSIvPgoKICA8IS0tIFBob25lIGZyYW1lIC0tPgogIDxyZWN0IHg9IjI0OCIgeT0iODAiIHdpZHRoPSIzMDQiIGhlaWdodD0iNjQwIiByeD0iNDAiIGZpbGw9IiMxNjIyMmIiLz4KICA8cmVjdCB4PSIyNjAiIHk9IjkyIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjYxNiIgcng9IjMwIiBmaWxsPSIjZmJmY2ZjIi8+CiAgPGNsaXBQYXRoIGlkPSJzY3JlZW4iPgogICAgPHJlY3QgeD0iMjYwIiB5PSI5MiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI2MTYiIHJ4PSIzMCIvPgogIDwvY2xpcFBhdGg+CgogIDxnIGNsaXAtcGF0aD0idXJsKCNzY3JlZW4pIj4KICAgIDwhLS0gSGVhZGVyIC0tPgogICAgPHJlY3QgeD0iMjYwIiB5PSI5MiIgd2lkdGg9IjI4MCIgaGVpZ2h0PSIxMDQiIGZpbGw9IiMzZDY1N2YiLz4KICAgIDx0ZXh0IHg9IjI4NiIgeT0iMTQwIiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5KYWR3YWwgS2VnaWF0YW48L3RleHQ+CiAgICA8dGV4dCB4PSIyODYiIHk9IjE2OCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iI2MyZGJlOCI+NCBqYWR3YWwgdGVyc2ltcGFuPC90ZXh0PgogICAgPHJlY3QgeD0iNDUyIiB5PSIxMTgiIHdpZHRoPSI2MiIgaGVpZ2h0PSIzMCIgcng9IjE1IiBmaWxsPSIjMmU5ZTZiIi8+CiAgICA8dGV4dCB4PSI0ODMiIHk9IjEzOCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QVBJIOKckzwvdGV4dD4KCiAgICA8IS0tIENhdGVnb3J5IGNoaXBzIC0tPgogICAgPHJlY3QgeD0iMjgyIiB5PSIyMTYiIHdpZHRoPSI3NiIgaGVpZ2h0PSIzMCIgcng9IjE1IiBmaWxsPSIjM2Q2NTdmIi8+CiAgICA8dGV4dCB4PSIzMjAiIHk9IjIzNiIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2VtdWE8L3RleHQ+CiAgICA8cmVjdCB4PSIzNjYiIHk9IjIxNiIgd2lkdGg9IjY2IiBoZWlnaHQ9IjMwIiByeD0iMTUiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2RkZTZlOCIvPgogICAgPHRleHQgeD0iMzk5IiB5PSIyMzYiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNjIyMmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPktlcmphIMK3IDE8L3RleHQ+CiAgICA8cmVjdCB4PSI0NDAiIHk9IjIxNiIgd2lkdGg9IjcyIiBoZWlnaHQ9IjMwIiByeD0iMTUiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2RkZTZlOCIvPgogICAgPHRleHQgeD0iNDc2IiB5PSIyMzYiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNjIyMmIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkt1bGlhaCDCtyAyPC90ZXh0PgogICAgPHJlY3QgeD0iMjgyIiB5PSIyNTQiIHdpZHRoPSI4MiIgaGVpZ2h0PSIzMCIgcng9IjE1IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNkZGU2ZTgiLz4KICAgIDx0ZXh0IHg9IjMyMyIgeT0iMjc0IiBmb250LWZhbWlseT0iU2Vnb2UgVUksIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTYyMjJiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5MaWJ1cmFuIMK3IDE8L3RleHQ+CgogICAgPCEtLSBTY2hlZHVsZSBjYXJkcyAtLT4KICAgIDxnIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiPgogICAgICA8cmVjdCB4PSIyODIiIHk9IjMwNCIgd2lkdGg9IjIzNiIgaGVpZ2h0PSI4NiIgcng9IjE0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNkZGU2ZTgiLz4KICAgICAgPHJlY3QgeD0iMjgyIiB5PSIzMDQiIHdpZHRoPSI4IiBoZWlnaHQ9Ijg2IiByeD0iNCIgZmlsbD0iIzNkNjU3ZiIvPgogICAgICA8dGV4dCB4PSIzMDYiIHk9IjMzNiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE2MjIyYiI+UmFwYXQgS2VyamE8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjMwNiIgeT0iMzYwIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNWI2ZDc5Ij4wOS4wMCDigJMgMTAuMDAgwrcgS2FudG9yPC90ZXh0PgogICAgICA8cmVjdCB4PSI0NDgiIHk9IjMxOCIgd2lkdGg9IjU0IiBoZWlnaHQ9IjIwIiByeD0iMTAiIGZpbGw9IiNlZWYzZjQiLz4KICAgICAgPHRleHQgeD0iNDc1IiB5PSIzMzIiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMzZDY1N2YiIHRleHQtYW5jaG9yPSJtaWRkbGUiPktFUkpBPC90ZXh0PgoKICAgICAgPHJlY3QgeD0iMjgyIiB5PSI0MDYiIHdpZHRoPSIyMzYiIGhlaWdodD0iODYiIHJ4PSIxNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZGRlNmU4Ii8+CiAgICAgIDxyZWN0IHg9IjI4MiIgeT0iNDA2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4NiIgcng9IjQiIGZpbGw9IiM4YTZhM2IiLz4KICAgICAgPHRleHQgeD0iMzA2IiB5PSI0MzgiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNjIyMmIiPkt1bGlhaCBQYWdpPC90ZXh0PgogICAgICA8dGV4dCB4PSIzMDYiIHk9IjQ2MiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzViNmQ3OSI+MDcuMzAg4oCTIDEwLjAwIMK3IEthbXB1czwvdGV4dD4KICAgICAgPHJlY3QgeD0iNDQ4IiB5PSI0MjAiIHdpZHRoPSI1NCIgaGVpZ2h0PSIyMCIgcng9IjEwIiBmaWxsPSIjZmRmNmU5Ii8+CiAgICAgIDx0ZXh0IHg9IjQ3NSIgeT0iNDM0IiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjOGE2YTNiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5LVUxJQUg8L3RleHQ+CgogICAgICA8cmVjdCB4PSIyODIiIHk9IjUwOCIgd2lkdGg9IjIzNiIgaGVpZ2h0PSI4NiIgcng9IjE0IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9IiNkZGU2ZTgiLz4KICAgICAgPHJlY3QgeD0iMjgyIiB5PSI1MDgiIHdpZHRoPSI4IiBoZWlnaHQ9Ijg2IiByeD0iNCIgZmlsbD0iIzJlOWU2YiIvPgogICAgICA8dGV4dCB4PSIzMDYiIHk9IjU0MCIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE2MjIyYiI+TGlidXJhbiBLZWx1YXJnYTwvdGV4dD4KICAgICAgPHRleHQgeD0iMzA2IiB5PSI1NjQiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiM1YjZkNzkiPjA4LjAwIOKAkyAxNy4wMCDCtyBQYW50YWk8L3RleHQ+CiAgICAgIDxyZWN0IHg9IjQ0MCIgeT0iNTIyIiB3aWR0aD0iNjIiIGhlaWdodD0iMjAiIHJ4PSIxMCIgZmlsbD0iI2VhZjdlZiIvPgogICAgICA8dGV4dCB4PSI0NzEiIHk9IjUzNiIgZm9udC1zaXplPSIxMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzJlOWU2YiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TElCVVJBTjwvdGV4dD4KCiAgICAgIDxyZWN0IHg9IjI4MiIgeT0iNjEwIiB3aWR0aD0iMjM2IiBoZWlnaHQ9Ijg2IiByeD0iMTQiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2RkZTZlOCIvPgogICAgICA8cmVjdCB4PSIyODIiIHk9IjYxMCIgd2lkdGg9IjgiIGhlaWdodD0iODYiIHJ4PSI0IiBmaWxsPSIjOGE2YTNiIi8+CiAgICAgIDx0ZXh0IHg9IjMwNiIgeT0iNjQyIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTYyMjJiIj5LZWxhcyBTb3JlPC90ZXh0PgogICAgICA8dGV4dCB4PSIzMDYiIHk9IjY2NiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzViNmQ3OSI+MTUuMzAg4oCTIDE3LjMwIMK3IEthbXB1czwvdGV4dD4KICAgICAgPHJlY3QgeD0iNDQ4IiB5PSI2MjQiIHdpZHRoPSI1NCIgaGVpZ2h0PSIyMCIgcng9IjEwIiBmaWxsPSIjZmRmNmU5Ii8+CiAgICAgIDx0ZXh0IHg9IjQ3NSIgeT0iNjM4IiBmb250LXNpemU9IjEwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjOGE2YTNiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5LVUxJQUg8L3RleHQ+CiAgICA8L2c+CgogICAgPCEtLSBBZGQgYnV0dG9uIC0tPgogICAgPGNpcmNsZSBjeD0iNDg2IiBjeT0iNjY0IiByPSIyNiIgZmlsbD0iIzNkNjU3ZiIvPgogICAgPHRleHQgeD0iNDg2IiB5PSI2NzQiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPis8L3RleHQ+CiAgPC9nPgoKICA8IS0tIFNpZGUgYnV0dG9ucyAtLT4KICA8cmVjdCB4PSI1NTIiIHk9IjE4MCIgd2lkdGg9IjUiIGhlaWdodD0iNjQiIHJ4PSIyLjUiIGZpbGw9IiMxNjIyMmIiLz4KICA8cmVjdCB4PSI1NTIiIHk9IjI2MCIgd2lkdGg9IjUiIGhlaWdodD0iNDAiIHJ4PSIyLjUiIGZpbGw9IiMxNjIyMmIiLz4KPC9zdmc+Cg=="
+              alt="Ilustrasi tampilan aplikasi Jadwal Kegiatan dengan daftar jadwal berkategori Kerja, Kuliah, dan Liburan"
+            />
+            <div class="project-body">
+              <span class="badge">Aplikasi Mobile — Flutter</span>
+              <h3>Jadwal Kegiatan</h3>
+              <p>
+                Aplikasi ini saya buat saat mengikuti bootcamp Android development, dikembangkan menggunakan Flutter di Android Studio. Aplikasi ini untuk mencatat dan mengelola jadwal kegiatan sehari-hari dalam kategori Kerja, Kuliah, dan
+                Liburan. Datanya tidak hanya tersimpan di ponsel — aplikasi ini mengambil dan menyimpan jadwal lewat API PHP &amp; MySQL, jadi jadwal yang sama bisa dibuka dari perangkat lain.
+              </p>
+              <div class="meta">
+                <div><span>Jenis</span><strong>Aplikasi Mobile</strong></div>
+                <div><span>Teknologi</span><strong>Flutter &amp; Dart</strong></div>
+                <div><span>Backend</span><strong>API PHP &amp; MySQL</strong></div>
+                <div><span>Platform</span><strong>Android / iOS / Web</strong></div>
+              </div>
+              <strong>Fitur utama:</strong>
+              <ul class="feat">
+                <li>Tambah, ubah, dan hapus jadwal — judul, kategori, tanggal, jam mulai–selesai, lokasi, dan catatan</li>
+                <li>Kategori Kerja, Kuliah, dan Liburan, lengkap dengan filter dan hitungan per kategori</li>
+                <li>Pengingat otomatis berupa alarm dan getar saat jadwal dimulai kurang dari 1 menit lagi</li>
+                <li>Data diambil dan disimpan lewat API PHP &amp; MySQL (schedules.php)</li>
+                <li>Validasi form: judul wajib diisi dan jam selesai harus setelah jam mulai</li>
+              </ul>
+              <div class="cta" style="margin-top: 20px"><a class="btn btn-primary" href="https://jadwalkegiatan.freehosting.dev/" target="_blank" rel="noopener">Lihat Demo Live ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project" style="margin-top: 24px">
+            <img
+              src="img/DesainMobileAppCaffee.png"/>
+            <div class="project-body">
+              <span class="badge">Desain Aplikasi Mobile</span>
+              <h3>Desain Mobile App Coffee Shop</h3>
+              <p>Aplikasi seluler yang dirancang khusus untuk kedai kopi / usaha kopi, dengan tujuan memudahkan pelanggan dalam memesan — tanpa harus antre dan tanpa bingung memilih menu.</p>
+              <div class="meta">
+                <div><span>Jenis</span><strong>Konsep Desain UI</strong></div>
+                <div><span>Peran</span><strong>Desainer UI</strong></div>
+                <div><span>Platform</span><strong>Aplikasi Mobile</strong></div>
+                <div><span>Fokus</span><strong>Pemesanan &amp; Menu</strong></div>
+              </div>
+              <strong>Yang ditonjolkan di desain ini:</strong>
+              <ul class="feat">
+                <li>Katalog menu kopi yang visual dan mudah dijelajahi</li>
+                <li>Halaman detail produk sebelum memesan</li>
+                <li>Alur pemesanan yang dibuat simpel untuk pelanggan kedai</li>
+              </ul>
+              <div class="cta" style="margin-top: 20px"><a class="btn btn-primary" href="" target="_blank" rel="noopener">Lihat Postingan Project ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- KONTAK -->
+      <section id="kontak" style="padding-top: 8px">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="label">Kontak</div>
+            <h2>Mari terhubung.</h2>
+            <p>Untuk project, magang, atau sekadar diskusi belajar — mulai dari sini.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="card">
+              <h3 style="margin: 0 0 6px">Hubungi langsung</h3>
+              <div class="link-list">
+                <a class="link-item" href="mailto:ahmadjahroni2410@gmail.com"
+                  ><div><strong>Email — Gmail</strong><span>ahmadjahroni2410@gmail.com</span></div>
+                  <span>↗</span></a
+                >
+                <a class="link-item" href="https://wa.me/6285183241024" target="_blank" rel="noopener"
+                  ><div><strong>WhatsApp</strong><span>Chat langsung</span></div>
+                  <span>↗</span></a
+                >
+                <a class="link-item" href="https://www.linkedin.com/in/ahmad-jahroni-43b9a2358?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener"
+                  ><div><strong>LinkedIn — Ahmad Jahroni</strong><span>Lihat profil profesional</span></div>
+                  <span>↗</span></a
+                >
+                <a class="link-item" href="https://github.com/AhmadJahroni" target="_blank" rel="noopener"
+                  ><div><strong>GitHub — @AhmadJahroni</strong><span>Lihat akun &amp; repositori</span></div>
+                  <span>↗</span></a
+                >
+                <a class="link-item" href="https://instagram.com/jahronii24._" target="_blank" rel="noopener"
+                  ><div><strong>Instagram — @jahronii24._</strong><span>Lihat postingan &amp; project</span></div>
+                  <span>↗</span></a
+                >
+              </div>
+            </div>
+            <div class="card">
+              <h3 style="margin: 0 0 6px"></h3>
+              <form id="msgForm">
+                <label for="nama">Nama lengkap</label>
+                <input id="nama" name="nama" placeholder="Nama kamu" autocomplete="name" />
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="email@contoh.com" autocomplete="email" />
+                <label for="pesan">Pesan</label>
+                <textarea id="pesan" name="pesan" placeholder="Halo Ronni, saya ingin diskusi tentang..."></textarea>
+                <button class="btn btn-primary" type="submit" style="width: 100%; margin-top: 16px">Salin Pesan Siap Kirim</button>
+                <div id="copyMsg" role="status">✓ Pesan tersalin — sekarang tempel ke email atau DM kamu.</div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap"><span>© 2026 Ahmad Jahroni — Portfolio</span></div>
+    </footer>
+
+    <script>
+      var burger = document.getElementById("burger"),
+        menu = document.getElementById("menu");
+      burger.addEventListener("click", function () {
+        var open = menu.classList.toggle("open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      menu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          menu.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.getElementById("msgForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nama = document.getElementById("nama").value.trim() || "(nama belum diisi)";
+        var email = document.getElementById("email").value.trim() || "(email belum diisi)";
+        var pesan = document.getElementById("pesan").value.trim() || "(pesan belum diisi)";
+        var text = "Halo Ahmad Jahroni,\n\n" + pesan + "\n\n—\nDari: " + nama + "\nEmail: " + email;
+        var done = function () {
+          document.getElementById("copyMsg").style.display = "block";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+          } catch (_) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    </script>
+  </body>
+</html>

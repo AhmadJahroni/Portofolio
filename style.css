@@ -1,0 +1,143 @@
+body {
+  overflow-x: hidden;
+  min-height: 2000px;
+}
+
+.navbar {
+  background-color: #547792;
+}
+
+h1 {
+  font-family: "Times New Roman", Times, serif;
+  font-weight: bold;
+}
+
+.jumbotron {
+  padding-top: 6rem;
+  background-color: #94b4c1;
+}
+
+.jumbotron svg path {
+  animation: waveAnim 3s infinite linear;
+}
+
+@keyframes waveAnim {
+  0% {
+    d: path("M0,32L60,48C120,64,240,96,360,96C480,96,600,64,720,85.3C840,107,960,181,1080,181.3C1200,181,1320,107,1380,69.3L1440,32L1440,320L0,320Z");
+  }
+  50% {
+    d: path("M0,50L60,60C120,70,240,100,360,110C480,120,600,90,720,100C840,110,960,170,1080,160C1200,150,1320,90,1380,50L1440,20L1440,320L0,320Z");
+  }
+  100% {
+    d: path("M0,32L60,48C120,64,240,96,360,96C480,96,600,64,720,85.3C840,107,960,181,1080,181.3C1200,181,1320,107,1380,69.3L1440,32L1440,320L0,320Z");
+  }
+}
+
+#project {
+  background-color: #94b4c1;
+}
+
+#contact {
+  background-color: #ffffff;
+}
+
+.contact-box {
+  gap: 2rem;
+}
+
+/* FORM STYLE */
+.contact-form {
+  transition: 0.3s ease;
+}
+
+.contact-form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.btn-contact {
+  background-color: #4a6fa1;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.btn-contact:hover {
+  background-color: #5a82b8;
+  box-shadow: 0 0 12px rgba(90, 130, 184, 0.6);
+}
+
+/* CONTACT INFO BOX */
+.contact-info .info-card {
+  background-color: #2b3d50;
+}
+
+.contact-info h4 {
+  border-bottom: 2px solid #4a6fa1;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.contact-info .info-item span {
+  font-size: 15px;
+  color: #e0e6ed;
+}
+
+/* ===== SOCIAL MEDIA ICON COLORS ===== */
+.social-icons a {
+  display: inline-block;
+  color: #fff;
+  font-size: 18px;
+  margin-right: 10px;
+  padding: 10px;
+  border-radius: 50%;
+  transition: 0.3s ease;
+}
+
+/* Hover effect */
+.social-icons a:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+* #contact svg path {
+  animation: waveAnim 3s infinite linear;
+
+  @keyframes waveMove {
+    0% {
+      transform: translateX(0) translateY(0);
+    }
+    50% {
+      transform: translateX(-40px) translateY(10px);
+    }
+    100% {
+      transform: translateX(0) translateY(0);
+    }
+  }
+}
+
+* section {
+  padding-top: 6rem;
+}
+
+/* Efek zoom untuk semua card */
+.row:hover .card {
+  transform: scale(0.9);
+  transition: all 0.3s ease;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+/* Card yang di-hover membesar + glow */
+.row .card:hover {
+  transform: scale(1.08);
+  opacity: 1;
+  z-index: 5;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3), 0 0 25px rgba(0, 123, 255, 0.5); /* Glow kebiruan */
+}
+
+#footer {
+  background-color: #547792;
+  padding-top: 1.5rem;
+}
